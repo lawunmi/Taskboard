@@ -1,9 +1,9 @@
 import express from "express";
+import connectDB from "./config/db.js";
 import dotenv from "dotenv";
 import swaggerUi from "swagger-ui-express";
 import YAML from "yamljs";
-
-import connectDB from "./config/db.js";
+import userRoutes from "./routes/user.route.js";
 
 dotenv.config();
 
@@ -16,6 +16,8 @@ app.use(express.json());
 app.get("/health", (req, res) => {
   res.json({ message: "Health check OK" });
 });
+
+app.use(userRoutes);
 
 // Swagger setup
 const swaggerDocument = YAML.load("src/swagger.yaml");
