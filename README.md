@@ -21,14 +21,20 @@ A RESTful API for task management built with Node.js, Express.js, and MongoDB. T
 
 ---
 
-| Method   | Endpoint           | Description          | Auth Required |
-| -------- | ------------------ | -------------------- | ------------- |
-| **User** |                    |                      |               |
-| POST     | `/createUser`      | Register a new user  | No            |
-| POST     | `/login`           | Login and get JWT    | No            |
-| GET      | `/getUser`         | Fetch user detail    | Yes           |
-| PUT      | `/updateUser`      | Update user          | Yes           |
-| PUT      | `/ChangePasssword` | Change user password | Yes           |
+| Method       | Endpoint              | Description                   | Auth Required |
+| ------------ | --------------------- | ----------------------------- | ------------- |
+| **User**     |                       |                               |               |
+| POST         | `/createUser`         | Register a new user           | No            |
+| POST         | `/login`              | Login and get JWT             | No            |
+| GET          | `/getUser`            | Fetch user detail             | Yes           |
+| PUT          | `/updateUser`         | Update user                   | Yes           |
+| PUT          | `/ChangePasssword`    | Change user password          | Yes           |
+| **Category** |                       |                               |               |
+| POST         | `/createCategory`     | Create new category           | Yes           |
+| PUTT         | `/updateCategory/:id` | Update a category             | Yes           |
+| DELETE       | `/deleteCategory/:id` | Delete a category             | Yes           |
+| GET          | `/getCategories`      | Get all categories for a user | Yes           |
+| GET          | `/getCategory/:id`    | Get one category              | Yes           |
 
 src/
 │── config/ # DB connection
