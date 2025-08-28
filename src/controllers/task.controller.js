@@ -83,12 +83,12 @@ const updateTask = async (req, res, next) => {
     );
 
     if (!updatedTask) {
-      sendErrorResponse(res, 404, "Task not found");
+      return sendErrorResponse(res, 404, "Task not found");
     }
 
     const { __v, ...taskInfo } = updatedTask.toObject();
 
-    sendSuccessResponse(res, 201, "Task updated successfully", taskInfo);
+    return sendSuccessResponse(res, 201, "Task updated successfully", taskInfo);
   } catch (error) {
     next(error);
   }
@@ -102,12 +102,12 @@ const deleteTask = async (req, res, next) => {
     const task = await taskModel.findOne({ _id: id, owner: userId });
 
     if (!task) {
-      sendErrorResponse(res, 404, "Task not found");
+      return sendErrorResponse(res, 404, "Task not found");
     }
 
     await taskModel.findByIdAndDelete(id);
 
-    sendSuccessResponse(res, 200, "Task deleted successfully");
+    return sendSuccessResponse(res, 200, "Task deleted successfully");
   } catch (error) {
     next(error);
   }
@@ -120,7 +120,7 @@ const getTasks = async (req, res, next) => {
       .find({ owner: userId }, "-_id -__v -owner")
       .sort({ createdAt: -1 });
 
-    sendSuccessResponse(res, 200, "Tasks retrieved successfully", tasks);
+    return sendSuccessResponse(res, 200, "Tasks retrieved successfully", tasks);
   } catch (error) {
     next(error);
   }
@@ -137,10 +137,10 @@ const getTask = async (req, res, next) => {
     );
 
     if (!task) {
-      sendErrorResponse(res, 404, "Task not found");
+      return sendErrorResponse(res, 404, "Task not found");
     }
 
-    sendSuccessResponse(res, 200, "Task retrieved successfully", task);
+    return sendSuccessResponse(res, 200, "Task retrieved successfully", task);
   } catch (error) {
     next(error);
   }
@@ -163,7 +163,7 @@ const getTasksByCategory = async (req, res, next) => {
       .find({ owner: userId, category: id }, "-_id -__v -owner")
       .sort({ createdAt: -1 });
 
-    sendSuccessResponse(res, 200, "Tasks retrieved successfully", tasks);
+    return sendSuccessResponse(res, 200, "Tasks retrieved successfully", tasks);
   } catch (error) {
     next(error);
   }

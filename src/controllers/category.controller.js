@@ -29,7 +29,7 @@ const createCategory = async (req, res, next) => {
 
     const { __v, ...categoryInfo } = savedCategory.toObject();
 
-    sendSuccessResponse(
+    return sendSuccessResponse(
       res,
       201,
       "Category created successfully",
@@ -70,12 +70,12 @@ const updateCategory = async (req, res, next) => {
     );
 
     if (!updatedCategory) {
-      sendErrorResponse(res, 404, "Category not found");
+      return sendErrorResponse(res, 404, "Category not found");
     }
 
     const { __v, ...categoryInfo } = updatedCategory.toObject();
 
-    sendSuccessResponse(
+    return sendSuccessResponse(
       res,
       201,
       "Category updated successfully",
@@ -99,7 +99,7 @@ const deleteCategory = async (req, res, next) => {
 
     await categoryModel.findByIdAndDelete(id);
 
-    sendSuccessResponse(res, 200, "Category deleted successfully");
+    return sendSuccessResponse(res, 200, "Category deleted successfully");
   } catch (error) {
     next(error);
   }
@@ -112,7 +112,7 @@ const getAllCategories = async (req, res, next) => {
       .find({ owner: userId }, "-_id -__v -owner")
       .sort({ createdAt: -1 });
 
-    sendSuccessResponse(
+    return sendSuccessResponse(
       res,
       200,
       "Categories retrieved successfully",
@@ -133,10 +133,15 @@ const getCategory = async (req, res, next) => {
     );
 
     if (!category) {
-      sendErrorResponse(res, 404, "Category not found");
+      return sendErrorResponse(res, 404, "Category not found");
     }
 
-    sendSuccessResponse(res, 200, "Category retrieved successfully", category);
+    return sendSuccessResponse(
+      res,
+      200,
+      "Category retrieved successfully",
+      category
+    );
   } catch (error) {
     next(error);
   }
