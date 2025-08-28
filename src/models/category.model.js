@@ -8,7 +8,7 @@ const categorySchema = new mongoose.Schema(
       required: true,
     },
     name: { type: String, required: true },
-    description: { type: String, required: true },
+    description: { type: String },
   },
   { timestamps: true }
 );

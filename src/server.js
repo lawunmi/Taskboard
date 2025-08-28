@@ -5,6 +5,7 @@ import swaggerUi from "swagger-ui-express";
 import YAML from "yamljs";
 import userRoutes from "./routes/user.route.js";
 import categoryRoutes from "./routes/category.route.js";
+import taskRoutes from "./routes/task.route.js";
 
 dotenv.config();
 
@@ -20,6 +21,7 @@ app.get("/health", (req, res) => {
 
 app.use(userRoutes);
 app.use(categoryRoutes);
+app.use(taskRoutes);
 
 // Swagger setup
 const swaggerDocument = YAML.load("src/swagger.yaml");

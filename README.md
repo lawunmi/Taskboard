@@ -21,20 +21,28 @@ A RESTful API for task management built with Node.js, Express.js, and MongoDB. T
 
 ---
 
-| Method       | Endpoint              | Description                   | Auth Required |
-| ------------ | --------------------- | ----------------------------- | ------------- |
-| **User**     |                       |                               |               |
-| POST         | `/createUser`         | Register a new user           | No            |
-| POST         | `/login`              | Login and get JWT             | No            |
-| GET          | `/getUser`            | Fetch user detail             | Yes           |
-| PUT          | `/updateUser`         | Update user                   | Yes           |
-| PUT          | `/ChangePasssword`    | Change user password          | Yes           |
-| **Category** |                       |                               |               |
-| POST         | `/createCategory`     | Create new category           | Yes           |
-| PUTT         | `/updateCategory/:id` | Update a category             | Yes           |
-| DELETE       | `/deleteCategory/:id` | Delete a category             | Yes           |
-| GET          | `/getCategories`      | Get all categories for a user | Yes           |
-| GET          | `/getCategory/:id`    | Get one category              | Yes           |
+| Method       | Endpoint                  | Description                   | Auth Required |
+| ------------ | ------------------------- | ----------------------------- | ------------- |
+| **User**     |                           |                               |               |
+| POST         | `/createUser`             | Register a new user           | No            |
+| POST         | `/login`                  | Login and get JWT             | No            |
+| GET          | `/getUser`                | Fetch user detail             | Yes           |
+| PUT          | `/updateUser`             | Update user                   | Yes           |
+| PUT          | `/ChangePasssword`        | Change user password          | Yes           |
+| **Category** |                           |                               |               |
+| POST         | `/createCategory`         | Create new category           | Yes           |
+| PUT          | `/updateCategory/:id`     | Update a category             | Yes           |
+| DELETE       | `/deleteCategory/:id`     | Delete a category             | Yes           |
+| GET          | `/getCategories`          | Get all categories for a user | Yes           |
+| GET          | `/getCategory/:id`        | Get one category              | Yes           |
+| **Task**     |                           |                               |               |
+| POST         | `/newTask`                | Create new task               | Yes           |
+| PUT          | `/updateTask/:id`         | Update a task                 | Yes           |
+| DELETE       | `/deleteTask/:id`         | Delete a task                 | Yes           |
+| GET          | `/getTasks`               | Get all task(s) for a user    | Yes           |
+| GET          | `/getTask/:id`            | Get one task                  | Yes           |
+| GET          | `/getTasksByCategory/:id` | Get task(s) by category       | Yes           |
+| PATCH        | `/updateTaskStatus/:id`   | Update task status            | Yes           |
 
 src/
 │── config/ # DB connection
@@ -44,4 +52,4 @@ src/
 │── middlewares/ # Authentication
 │── utils/ # Helper functions
 │── server.js # Server entry point
-│── swagger.yaml # Documentation for the APIs
+│── swagger.yaml # Documentation for the APIs- URL(localhost:4000/api-docs)

@@ -182,8 +182,11 @@ const changePassword = async (req, res, next) => {
     const salt = await bcrypt.genSalt(10);
     const newHashedPassword = await bcrypt.hash(newPassword, salt);
 
-    user.password = newHashedPassword;
-    await user.save();
+    await userModel.findByIdAndUpdate(
+      userId,
+      { password: newHashedPassword },
+      { new: true }
+    );
 
     return sendSuccessResponse(res, 200, "Password changed successfully!");
   } catch (error) {
