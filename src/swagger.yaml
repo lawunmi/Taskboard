@@ -1,10 +1,9 @@
 openapi: 3.0.0
 info:
-  title: Blog API
+  title: Task Management API
   version: 1.0.0
-  description: Express API for a blogging platform where users can write, edit,
-    and delete blog posts. Other users can read and comment on blog
-    posts. Implement user roles, such as admins and regular users.
+  description: Express API for a task management app. This API provides full
+    CRUD operations for tasks, user authentication and categorization
 
     Features -
 
